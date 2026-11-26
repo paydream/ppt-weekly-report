@@ -803,14 +803,14 @@ function renderTasks(w){
   const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('taskMeta').textContent=wkLabel(w);
   const dd=s=>s?`${+s.slice(5,7)}/${+s.slice(8,10)}`:'-';
-  const lk=u=>/^https?:\/\//i.test(u||'')?`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>`:'<span style="color:var(--mute)">-</span>';
+  const lk=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>`:''};
   document.getElementById('taskWrap').innerHTML=l.length
-   ?`<table class="tk tks"><colgroup><col style="width:11%"><col style="width:24%"><col style="width:9%"><col style="width:8%"><col></colgroup><thead><tr><th style="text-align:left">사이트</th><th>업무</th><th>상태</th><th>예정일</th><th style="text-align:left">세부 내용</th></tr></thead><tbody>`+
+   ?`<table class="tk tks"><colgroup><col style="width:11%"><col style="width:24%"><col style="width:9%"><col style="width:8%"><col><col style="width:8%"></colgroup><thead><tr><th style="text-align:left">사이트</th><th>업무</th><th>상태</th><th>예정일</th><th style="text-align:left">세부 내용</th><th>링크</th></tr></thead><tbody>`+
      (()=>{const SO=['예스폼 파워포인트','슬라이드멤버스','스마트스토어','씨티미디어 스마트스토어','크몽','공통'];
        const g=l.map((t,i)=>{const m=String(t[1]).match(/^\s*\[([^\]]+)\]\s*(.*)$/);return{site:m?m[1].trim():'기타',ti:m?m[2]:t[1],t,i}});
        const so=x=>{const k=SO.indexOf(x);return k<0?99:k};g.sort((a,b)=>so(a.site)-so(b.site)||a.site.localeCompare(b.site)||a.i-b.i);
        const cnt={};g.forEach(x=>cnt[x.site]=(cnt[x.site]||0)+1);const seen={};
-       return g.map(x=>{const s=st(x.t[2]),first=!seen[x.site];seen[x.site]=1;return`<tr class="${first?'sg':''}">${first?`<td class="tsn" rowspan="${cnt[x.site]}">${esc(x.site==="예스폼 파워포인트"?"파워포인트":x.site)}</td>`:''}<td class="tl" style="text-align:left;white-space:normal;font-weight:600">${esc(x.ti)}</td><td><span class="st ${CLS[s]}">${s}</span></td><td>${dd(x.t[3])}</td><td class="ds">${esc(x.t[4])}</td></tr>`}).join('')})()+'</tbody></table>'
+       return g.map(x=>{const s=st(x.t[2]),first=!seen[x.site];seen[x.site]=1;return`<tr class="${first?'sg':''}">${first?`<td class="tsn" rowspan="${cnt[x.site]}">${esc(x.site==="예스폼 파워포인트"?"파워포인트":x.site)}</td>`:''}<td class="tl" style="text-align:left;white-space:normal;font-weight:600">${esc(x.ti)}</td><td><span class="st ${CLS[s]}">${s}</span></td><td>${dd(x.t[3])}</td><td class="ds">${esc(x.t[4])}</td><td>${lk(x.t[5])}</td></tr>`}).join('')})()+'</tbody></table>'
    :'<div class="empty">이 주에 기입한 업무가 없습니다. 원본 시트 「진행 및 예정업무」 탭에 추가하면 여기에 나옵니다.</div>';
 }
 
