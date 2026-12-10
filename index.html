@@ -795,9 +795,9 @@ function renderBlog(w){
   const rows=l.map(t=>{const v=num(t[3]),c=num(t[4]),p=num(t[5]);
     if(v!=null){sv+=v;hv++}if(c!=null){sc+=c;hc++}if(p!=null){sp+=p;hp++}
     const lk=/^https?:\/\//i.test(t[6]||'')?`<a class="lk" href="${esc(t[6])}" target="_blank" rel="noopener noreferrer">열기 ↗</a>`:'<span style="color:var(--mute)">-</span>';
-    return`<tr><td>${dd(t[0])}</td><td style="text-align:left">${esc(t[1])}</td><td class="tl" style="text-align:left;white-space:normal"><b style="font-weight:600">${esc(t[2])}</b></td><td class="bc">${nv(v)}</td><td class="bc">${nv(c)}${c!=null&&/인스타/.test(t[1])?'<small style="color:var(--mute);margin-left:3px">DM</small>':''}</td><td class="bc">${p==null?nv(p):p+'건'}</td><td class="bc">${lk}</td></tr>`}).join('');
+    return`<tr><td>${dd(t[0])}</td><td style="text-align:left">${esc(t[1])}</td><td class="tl" style="text-align:left;white-space:normal"><b style="font-weight:600">${esc(t[2])}</b></td><td class="bc">${nv(v)}</td><td class="bc">${nv(c)}</td><td class="bc">${p==null?nv(p):p+'건'}</td><td class="bc">${lk}</td></tr>`}).join('');
   const sum=`<tr class="sum"><td colspan="3" style="text-align:left">합계 ${l.length}건</td><td class="bc">${hv?won(sv):'-'}</td><td class="bc">${hc?won(sc):'-'}</td><td class="bc">${hp?sp+'건':'-'}</td><td class="bc"></td></tr>`;
-  box.innerHTML=`<table class="tk"><colgroup><col style="width:84px"><col style="width:160px"><col><col style="width:109px"><col style="width:109px"><col style="width:109px"><col style="width:109px"></colgroup><thead><tr><th>발행일</th><th style="text-align:left">채널</th><th style="text-align:left">제목</th><th class="bc">조회수</th><th class="bc">링크 클릭·DM</th><th class="bc">결제수</th><th class="bc">링크</th></tr></thead><tbody>${rows}</tbody></table>`;
+  box.innerHTML=`<table class="tk"><colgroup><col style="width:84px"><col style="width:160px"><col><col style="width:109px"><col style="width:109px"><col style="width:109px"><col style="width:109px"></colgroup><thead><tr><th>발행일</th><th style="text-align:left">채널</th><th style="text-align:left">제목</th><th class="bc">조회수</th><th class="bc">클릭, 좋아요</th><th class="bc">결제수</th><th class="bc">링크</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function renderTasks(w){
   const ORD={'진행중':0,'예정':1,'완료':2},CLS={'진행중':'ing','예정':'plan','완료':'done'};
