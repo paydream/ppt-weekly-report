@@ -782,9 +782,8 @@ function renderBlog(w){
   // 보고 주(전주)와 그다음 주(이번 주)에 발행한 게시물을 함께 보여준다. 예) 11/30~12/6 보고서 → 11/30~12/13 발행분
   const nxW=(()=>{const t=new Date(w+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+7);return t.toISOString().slice(0,10)})();
   const l0=BLOG.filter(b=>{if(!b[0])return false;const m=monday(b[0]);return m===w||m===nxW}),last={};l0.forEach(b=>{const c=String(b[1]).trim();if(!last[c]||b[0]>last[c])last[c]=String(b[0])});
-  const CO=c=>/예스폼/.test(c)?0:/네이버/.test(c)?1:/인스타/.test(c)?2:3;
-  // 채널끼리 묶고, 채널은 예스폼 → 네이버 → 인스타그램 순 → 채널 안에서도 최근 → 오래된 순
-  const l=l0.sort((a,b)=>{const ca=String(a[1]).trim(),cb=String(b[1]).trim();return ca===cb?String(b[0]).localeCompare(String(a[0])):(CO(ca)-CO(cb)||last[cb].localeCompare(last[ca])||ca.localeCompare(cb))});  // 발행일 순, 같은 날은 시트에 적은 순서
+  // 발행일 최근 → 오래된 순 (같은 날은 시트에 적은 순서 유지)
+  const l=l0.map((b,i)=>[b,i]).sort((x,y)=>String(y[0][0]).localeCompare(String(x[0][0]))||x[1]-y[1]).map(x=>x[0]);
   const box=document.getElementById('blogWrap');
   if(!l.length){box.innerHTML='<div class="empty">이 주와 그다음 주에 발행한 블로그·인스타그램 게시물이 없습니다. 원본 시트 「블로그 포스팅」 탭에 추가하면 여기에 나옵니다.</div>';return}
   const ch=s=>{const i=String(s).indexOf(':');return i>-1?String(s).slice(i+1).trim():'-'};
